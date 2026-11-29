@@ -898,6 +898,111 @@ def mostrar_registro_alumnos():
     crear_boton(form, "Guardar y asignar a docente", guardar).grid(row=4, column=0, columnspan=2, sticky="ew")
     act()
 
+
+# FUNCION PARA AGREGAR ALUMNOS
+def agregar():
+    nombre = entrada_nombre.get()
+    apellido = entrada_apellido.get()
+    grado = entrada_grado.get()
+    grupo = entrada_grupo.get()
+
+    if nombre == "" or apellido == "" or grado == "" or grupo == "":
+        messagebox.showwarning("Aviso", "Completa todos los campos")
+        return
+
+    tabla.insert("", "end", values=(
+        nombre, apellido, grado, grupo
+    ))
+
+    limpiar()
+    messagebox.showinfo("Registro", "Alumno agregado correctamente")
+
+
+# FUNCION PARA EDITAR ALUMNOS
+def editar():
+    seleccionado = tabla.selection()
+
+    if not seleccionado:
+        messagebox.showwarning("Aviso", "Selecciona un alumno")
+        return
+
+    nombre = entrada_nombre.get()
+    apellido = entrada_apellido.get()
+    grado = entrada_grado.get()
+    grupo = entrada_grupo.get()
+
+    if nombre == "" or apellido == "" or grado == "" or grupo == "":
+        messagebox.showwarning("Aviso", "Completa todos los campos")
+        return
+
+    tabla.item(seleccionado[0], values=(
+        nombre, apellido, grado, grupo
+    ))
+
+    limpiar()
+    messagebox.showinfo("Actualización", "Datos actualizados correctamente")
+
+
+# FUNCION PARA ELIMINAR ALUMNOS
+def eliminar():
+    seleccionado = tabla.selection()
+
+    if not seleccionado:
+        messagebox.showwarning("Aviso", "Selecciona un alumno")
+        return
+
+    confirmar = messagebox.askyesno(
+        "Confirmar",
+        "¿Deseas eliminar este alumno del registro?"
+    )
+
+    if confirmar:
+        tabla.delete(seleccionado[0])
+        limpiar()
+        messagebox.showinfo("Eliminación", "Alumno eliminado correctamente")
+
+# BOTONES VISTA DIRECTOR
+# AGREGAR
+boton_agregar = tk.Button(
+    ventana,
+    text="Agregar alumno",
+    command=agregar,
+    bg="#27834B",
+    fg="white",
+    font=("Arial", 11, "bold"),
+    width=18,
+    cursor="hand2"
+)
+boton_agregar.pack(pady=5)
+
+
+# EDITAR
+boton_editar = tk.Button(
+    ventana,
+    text="Editar alumno",
+    command=editar,
+    bg="#4B4A9B",
+    fg="white",
+    font=("Arial", 11, "bold"),
+    width=18,
+    cursor="hand2"
+)
+boton_editar.pack(pady=5)
+
+# ELIMINAR
+boton_eliminar = tk.Button(
+    ventana,
+    text="Eliminar alumno",
+    command=eliminar,
+    bg="#8B1E3F",
+    fg="white",
+    font=("Arial", 11, "bold"),
+    width=18,
+    cursor="hand2"
+)
+boton_eliminar.pack(pady=5)
+
+
 def mostrar_asistencia():
     if rol_actual != "docente":
         messagebox.showwarning("Permisos", "Solo docentes pueden pasar lista."); return
