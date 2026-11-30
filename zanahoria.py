@@ -898,30 +898,6 @@ def mostrar_registro_alumnos():
     crear_boton(form, "Guardar y asignar a docente", guardar).grid(row=4, column=0, columnspan=2, sticky="ew")
     act()
 
-# FUNCION PARA EDITAR ALUMNOS
-def editar():
-    seleccionado = tabla.selection()
-
-    if not seleccionado:
-        messagebox.showwarning("Aviso", "Selecciona un alumno")
-        return
-
-    nombre = entrada_nombre.get()
-    apellido = entrada_apellido.get()
-    grado = entrada_grado.get()
-    grupo = entrada_grupo.get()
-
-    if nombre == "" or apellido == "" or grado == "" or grupo == "":
-        messagebox.showwarning("Aviso", "Completa todos los campos")
-        return
-
-    tabla.item(seleccionado[0], values=(
-        nombre, apellido, grado, grupo
-    ))
-
-    limpiar()
-    messagebox.showinfo("Actualización", "Datos actualizados correctamente")
-
 def mostrar_asistencia():
     if rol_actual != "docente":
         messagebox.showwarning("Permisos", "Solo docentes pueden pasar lista."); return
