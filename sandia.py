@@ -1127,11 +1127,30 @@ def mostrar_asistencia():
         construir_filas(); cargar_existentes()
     busqueda.bind("<KeyRelease>", lambda e: (construir_filas(), cargar_existentes()))
     entrada_fecha.bind("<FocusOut>", lambda e: cargar_existentes())
-    acciones = tk.Frame(panel_contenido, bg=FONDO); acciones.pack(fill="x", pady=(0, 14))
-    crear_boton(acciones, "Todos presentes", lambda: [v.set("Presente") for v in variables.values()]).pack(side="left", padx=(0, 10))
-    crear_boton(acciones, "Limpiar", lambda: [v.set("Sin marcar") for v in variables.values()], color="#666666").pack(side="left")
-    crear_boton(panel_contenido, f"Guardar asistencia {grupo_actual}", guardar_asistencia).pack(side="left", padx=(0,10))
-    construir_filas(); cargar_existentes()
+    acciones = tk.Frame(panel_contenido, bg=FONDO)
+acciones.pack(fill="x", pady=(0, 14))
+
+crear_boton(
+    acciones,
+    "Todos presentes",
+    lambda: [v.set("Presente") for v in variables.values()]
+).pack(side="left", padx=(0, 10))
+
+crear_boton(
+    acciones,
+    "Limpiar",
+    lambda: [v.set("Sin marcar") for v in variables.values()],
+    color="#666666"
+).pack(side="left", padx=(0, 10))
+
+crear_boton(
+    acciones,
+    f"Guardar asistencia {grupo_actual}",
+    guardar_asistencia
+).pack(side="left", padx=(0, 10))
+
+construir_filas()
+cargar_existentes()
 
 def mostrar_incidencias():
     if rol_actual != "docente":
