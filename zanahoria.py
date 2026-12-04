@@ -1211,3 +1211,4 @@ centrar_ventana()
 mostrar_login()
 root.state('zoomed')
 root.mainloop()
+#Erik Montoya, integrantes:Sarahi Angeles Martinez, Adriana Cipriano Cruz 
